@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Velocity–Time Displacement Model</title>
+
+    <!-- Linking External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="wrap">
+
+    <div class="hero">
+        <h1>Velocity–Time Displacement Model</h1>
+        <p>Numerical integration using the Trapezoidal Rule · Computational Physics</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="muted">TOTAL DISPLACEMENT · TRAPEZOIDAL RULE</div>
+            <div class="metric" id="trapTotal">136.00 m</div>
+            <div class="muted">
+                Rectangle Rule (left-end):
+                <b id="rectTotal">130.00 m</b>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="muted">CURRENT TIME</div>
+            <div class="metric"><span id="timeVal">0</span> s</div>
+
+            <div class="muted">
+                Velocity: <b id="velVal">0</b> m/s
+            </div>
+
+            <div class="muted">
+                Displacement: <b id="dispVal">0.00</b> m
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card simulation">
+
+        <b>Moving object simulation</b>
+
+        <div class="cartrack">
+            <div class="road"></div>
+            <div class="car" id="car">🚗</div>
+        </div>
+
+        <div class="controls">
+
+            <button id="play">▶ Play</button>
+            <button id="reset">↺ Reset</button>
+
+            <label for="timeSlider">Time:</label>
+
+            <input
+                id="timeSlider"
+                type="range"
+                min="0"
+                max="10"
+                step="1"
+                value="0"
+            >
+
+            <b><span id="sliderVal">0</span> s</b>
+
+        </div>
+
+        <p class="muted">
+            Move the slider or press Play to see the object
+            progress through the recorded velocity data.
+        </p>
+
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <b>Velocity vs Time</b>
+            <p class="muted">
+                The shaded area under the graph represents displacement.
+            </p>
+            <canvas id="vChart" width="600" height="330"></canvas>
+        </div>
+
+        <div class="card">
+            <b>Displacement vs Time</b>
+            <p class="muted">
+                Displacement accumulates as the object moves.
+            </p>
+            <canvas id="sChart" width="600" height="330"></canvas>
+        </div>
+
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <b>Trapezoidal Rule</b>
+
+            <div class="formula">
+                Δs = ½ (vᵢ + vᵢ₊₁) × Δt
+                <br><br>
+                Sᵢ = Sᵢ₋₁ + Δs
+            </div>
+
+            <p>
+                For the first interval:
+                ½ × (0 + 3) × 1 = <b>1.50 m</b>.
+            </p>
+        </div>
+
+        <div class="card">
+
+            <b>Project data</b>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time (s)</th>
+                        <th>Velocity (m/s)</th>
+                        <th>Displacement (m)</th>
+                    </tr>
+                </thead>
+
+                <tbody id="dataRows"></tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Linking External JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
